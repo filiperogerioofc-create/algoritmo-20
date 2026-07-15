@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 20 - Função Potência</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            text-align: center;
+        }
+        input, button {
+            padding: 8px;
+            font-size: 16px;
+            margin: 5px;
+            width: 150px;
+        }
+        button {
+            width: auto;
+            cursor: pointer;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #007bff;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Calculadora de Potência</h2>
+    
+    <p>Digite a Base e o Expoente:</p>
+    <input type="number" id="campoBase" placeholder="Base (Ex: 2)"><br>
+    <input type="number" id="campoExpoente" placeholder="Expoente (Ex: 3)"><br>
+    
+    <button onclick="calcular()">Calcular Potência</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        // 1. Função básica solicitada pelo exercício (com múltiplos parâmetros)
+        function potencia(base, expoente) {
+            // Retorna o resultado usando o operador **
+            return base ** expoente;
+        }
+
+        // 2. Função auxiliar para ler os campos da tela e exibir o resultado
+        function calcular() {
+            let numBase = Number(document.getElementById("campoBase").value);
+            let numExpoente = Number(document.getElementById("campoExpoente").value);
+            let divResultado = document.getElementById("resultado");
+
+            // Chamamos a nossa função "potencia" passando os dois argumentos
+            let resultadoFinal = potencia(numBase, numExpoente);
+
+            // Exibe na tela de forma amigável
+            divResultado.innerHTML = `Resultado: ${numBase} elevado a ${numExpoente} é igual a ${resultadoFinal}`;
+        }
+    </script>
+
+</body>
+</html>
